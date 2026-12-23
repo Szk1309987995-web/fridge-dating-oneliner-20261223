@@ -36,8 +36,6 @@ def validate(text):
             "entry is %d characters, over the %d-character gate"
             % (len(text), MAX_CHARS)
         )
-    if len(text) < 1:
-        raise ValueError("entry must be at least 1 character")
     return text
 
 

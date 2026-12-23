@@ -15,7 +15,8 @@ LINE = (
     "from the jar like it is a sports drink."
 )
 
-MAX_CHARS = 200
+MAX_CHARS = 200  # sealed gate: 1-200 chars, single line, not only white space
+MIN_CHARS = 1  # explicit length floor, mirroring the gate's lower bound
 
 
 def build_entry():
@@ -23,12 +24,16 @@ def build_entry():
     return LINE
 
 
+# Checks run cheapest and most specific first: type, then blank,
+# then single-line, then length, so the first failure names the real fault.
 def validate(text):
     """Enforce the gate; fail loudly instead of shipping an invalid entry."""
     if not isinstance(text, str):
         raise ValueError("entry must be text")
     if not text.strip():
         raise ValueError("entry must not be only white space")
+    if len(text) < MIN_CHARS:
+        raise ValueError("entry must be at least %d character" % MIN_CHARS)
     if "\n" in text:
         raise ValueError("entry must be a single line")
     if len(text) > MAX_CHARS:
